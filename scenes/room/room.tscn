@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/room/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/room/bg.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/room/btn_menu.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/room/panel_rep.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/room/panel_money.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/day_end/note.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/room/monitor.png" id="7"]
+[ext_resource type="Shader" path="res://assets/outline.gdshader" id="8"]
+
+[sub_resource type="StyleBoxFlat" id="DayBox"]
+bg_color = Color(0.14, 0.07, 0.22, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72, 0.4, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="ShaderMaterial" id="MonitorOutline"]
+shader = ExtResource("8")
+shader_parameter/outline_color = Color(1, 0.85, 0.2, 1)
+shader_parameter/outline_width = 0.0
+
+[node name="Room" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1672.0
+offset_bottom = 941.0
+texture = ExtResource("2")
+
+[node name="MenuButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 28.0
+offset_right = 250.0
+offset_bottom = 97.0
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DayLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 28.0
+offset_right = 475.0
+offset_bottom = 97.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("DayBox")
+text = "День 1/5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RepPanel" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 990.0
+offset_top = 28.0
+offset_right = 1290.0
+offset_bottom = 97.0
+texture = ExtResource("4")
+patch_margin_left = 225
+patch_margin_top = 15
+patch_margin_right = 20
+patch_margin_bottom = 15
+
+[node name="Value" type="Label" parent="RepPanel"]
+layout_mode = 0
+offset_left = 222.0
+offset_right = 290.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0.92, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "10"
+vertical_alignment = 1
+
+[node name="MoneyPanel" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 1305.0
+offset_top = 28.0
+offset_right = 1645.0
+offset_bottom = 97.0
+texture = ExtResource("5")
+patch_margin_left = 165
+patch_margin_top = 15
+patch_margin_right = 20
+patch_margin_bottom = 15
+
+[node name="Value" type="Label" parent="MoneyPanel"]
+layout_mode = 0
+offset_left = 165.0
+offset_right = 330.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0.92, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "300 Юані"
+vertical_alignment = 1
+
+[node name="WarningLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 990.0
+offset_top = 105.0
+offset_right = 1645.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(1, 0.55, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Увечері оренда: 50 ¥"
+horizontal_alignment = 2
+
+[node name="Note" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 125.0
+offset_right = 300.0
+offset_bottom = 335.0
+rotation = -0.05
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Note"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 240.0
+offset_bottom = 190.0
+theme_override_colors/font_color = Color(0.2, 0.1, 0.05, 1)
+theme_override_font_sizes/font_size = 22
+text = "ТЗ на сьогодні:"
+autowrap_mode = 3
+
+[node name="MonitorButton" type="TextureButton" parent="."]
+material = SubResource("MonitorOutline")
+layout_mode = 0
+offset_left = 580.0
+offset_top = 315.0
+offset_right = 1025.0
+offset_bottom = 570.0
+texture_normal = ExtResource("7")
+
+[node name="MonitorHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 285.0
+offset_right = 1005.0
+offset_bottom = 325.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Клікни на монітор, щоб працювати"
+horizontal_alignment = 1
+
+[node name="EndDayButton" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1330.0
+offset_top = 820.0
+offset_right = 1630.0
+offset_bottom = 890.0
+theme_override_font_sizes/font_size = 30
+text = "Завершити день"
