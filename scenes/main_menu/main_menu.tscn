@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/bg.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/btn_play.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/btn_credits.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/btn_settings.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/btn_exit.png" id="6"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1672.0
+offset_bottom = 941.0
+texture = ExtResource("2")
+
+[node name="PlayButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 402.0
+offset_right = 441.0
+offset_bottom = 491.0
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SaveLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 720.0
+offset_right = 440.0
+offset_bottom = 760.0
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Продовжити: день 1/5"
+horizontal_alignment = 1
+
+[node name="CreditsButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 518.0
+offset_right = 437.0
+offset_bottom = 596.0
+texture_normal = ExtResource("4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 624.0
+offset_right = 437.0
+offset_bottom = 706.0
+texture_normal = ExtResource("5")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1420.0
+offset_top = 815.0
+offset_right = 1647.0
+offset_bottom = 891.0
+texture_normal = ExtResource("6")
+ignore_texture_size = true
+stretch_mode = 5
