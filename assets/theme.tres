@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3]
+
+; Author: Member 3 (game designer / UI/UX)
+; TODO: pixel font with Cyrillic (see docs/TODO_ASSETS.md)
+
+[resource]
+default_font_size = 26
+Label/colors/font_color = Color(0.95, 0.92, 1, 1)
